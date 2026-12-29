@@ -1,0 +1,40 @@
+# config/voices.yaml
+# Bulbul v4 Flash persona IDs are case-sensitive and lowercase.
+
+defaults:
+  model: "bulbul:v4-flash"
+  output_audio_codec: "wav"
+  speech_sample_rate: 24000   # Max supported for streaming/WebSocket
+  pace: 1.0                   # Range: 0.5 to 2.0
+  pitch: 0.0                  # Range: -0.5 to 0.5
+  loudness: 1.0               # Range: 0.1 to 2.5
+  temperature: 0.6            # Range: 0.01 to 1.0
+
+profiles:
+  en-IN:
+    language_code: "en-IN"
+    speaker: "sanchita_en_companion"
+    notes: "Lively companion voice for Indian English robot responses."
+
+  hi-IN:
+    language_code: "hi-IN"
+    speaker: "roopa_hi_companion"
+    notes: "Soothing, expressive Hindi companion voice."
+
+  enhi-codemix:
+    language_code: "hi-IN"
+    speaker: "shubh_enhi_companion"
+    notes: "English + Hindi code-mixed companion voice (write Hindi words in Devanagari)."
+
+  mr-IN:
+    language_code: "mr-IN"
+    speaker: "shubh_enhi_companion"  # Swap with your preferred mr_* persona from Studio catalog
+    notes: "Marathi / Marathi-English test profile."
+
+secondary_tts:
+  es:
+    openai_voice: "coral"
+    edge_voice: "es-MX-DaliaNeural"
+  ja:
+    openai_voice: "alloy"
+    edge_voice: "ja-JP-NanamiNeural"

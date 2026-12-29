@@ -1,0 +1,11 @@
+.venv/
+.env
+data/
+results/
+workloads/
+*.json
+*.mp3
+MUJOCO_LOG.TXT
+.venv-sim/
+src/__pycache__/
+reachy_5G_app.py

@@ -1,0 +1,36 @@
+# config/slos.yaml
+# Synthetic Glass-to-Glass & Serving SLO thresholds (adjust anytime post-run)
+
+profiles:
+  interactive_voice:
+    description: "Real-time Reachy Mini conversational turn"
+    require_http_200: true
+    client_region: us-central-dallas
+    api_region: ap-south-india
+    max_stt_ttft_ms: 400           # Saaras v4 streaming TTFT (raw)
+    max_llm_ttft_ms: 1200          # Raw TTFT (Dallas -> India; inspect adjusted separately)
+    max_llm_itl_p95_ms: 50         # Inter-token latency p95
+    max_tts_ttfa_ms: 950           # Bulbul v4 Flash HTTP stream TTFA (cross-region)
+    max_perceived_ttfa_ms: 2200    # End of user speech -> first playable Reachy audio (LLM total + TTS TTFA)
+    max_full_utterance_ms: 3800    # End of user speech -> complete WAV written
+    max_glass_to_glass_ms: 2200    # Kept for backward compatibility (maps to perceived target)
+
+  interactive_voice_in_region:
+    description: "Reference SLO for India-hosted callers (no transcontinental RTT)"
+    require_http_200: true
+    client_region: ap-south-india
+    api_region: ap-south-india
+    max_stt_ttft_ms: 300
+    max_llm_ttft_ms: 700
+    max_llm_itl_p95_ms: 40
+    max_tts_ttfa_ms: 350           # Closer to Bulbul v4 Flash's <250ms in-region target
+    max_perceived_ttfa_ms: 1300
+    max_full_utterance_ms: 2400
+    max_glass_to_glass_ms: 1300
+
+  token_factory_strict:
+    description: "Apples-to-apples LLM serving SLA (network-RTT adjusted)"
+    require_http_200: true
+    max_llm_ttft_adj_ms: 600       # TTFT minus baseline TCP/TLS RTT
+    max_llm_itl_p95_ms: 40
+    max_error_rate_pct: 1.0

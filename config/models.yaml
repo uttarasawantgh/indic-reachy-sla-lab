@@ -1,0 +1,67 @@
+# config/models.yaml
+# Currency baseline: FX_INR_PER_USD loaded from .env (default fallback in metrics.py)
+
+providers:
+  sarvam:
+    base_url: "https://api.sarvam.ai/v2"
+    api_key_env: "SARVAM_API_KEY"
+    currency: "INR"
+
+  # Optional stretch comparison (enable when NEBIUS_API_KEY is set)
+  nebius:
+    base_url: "https://api.studio.nebius.com/v1"
+    api_key_env: "NEBIUS_API_KEY"
+    currency: "USD"
+
+llm_models:
+  sarvam-105b:
+    provider: "sarvam"
+    model_id: "sarvam-105b"
+    role: "primary_brain"
+    context_window: 128000
+    # Introductory pricing (₹ per 1M tokens, valid through end of 2026)
+    price_input_per_1m_inr: 10.0
+    price_cached_input_per_1m_inr: 0.25
+    price_output_per_1m_inr: 25.0
+
+  sarvam-105b-conversations:
+    provider: "sarvam"
+    model_id: "sarvam-105b-conversations"
+    role: "low_latency_brain"
+    context_window: 128000
+    price_input_per_1m_inr: 10.0
+    price_cached_input_per_1m_inr: 0.25
+    price_output_per_1m_inr: 25.0
+
+  deepseekv4.1-flash-1214:
+    provider: "sarvam"
+    model_id: "deepseekv4.1-flash-1214"
+    role: "token_factory_comparator"
+    price_input_per_1m_inr: 14.0
+    price_cached_input_per_1m_inr: 0.25
+    price_output_per_1m_inr: 55.0
+
+  # Stretch: uncomment when comparing same open-weight checkpoint on Nebius
+  # nebius-deepseek-flash:
+  #   provider: "nebius"
+  #   model_id: "deepseek-ai/DeepSeek-V4.1-Flash"
+  #   role: "external_comparator"
+  #   price_input_per_1m_usd: 0.0   # fill from Nebius pricing sheet at run time
+  #   price_cached_input_per_1m_usd: 0.0
+  #   price_output_per_1m_usd: 0.0
+
+speech_models:
+  stt:
+    model_id: "saaras:v4"
+    # Pay-as-you-go rate (₹ per minute, billed per second)
+    price_per_min_inr: 0.49
+    default_mode: "codemix"  # transcribe | translate | verbatim | translit | codemix
+
+  tts:
+    model_id: "bulbul:v4-flash"
+    # Pay-as-you-go rate (₹ per 1,000 characters)
+    price_per_1k_chars_inr: 2.00
+    max_chars_per_rest_req: 2500
+    max_chars_per_stream_req: 3500
+    stream_sample_rate_hz: 24000
+    rest_sample_rate_hz: 24000
