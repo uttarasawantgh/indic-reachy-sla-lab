@@ -2,6 +2,9 @@
 
 Gradio web application and Nirupan card pipeline for **Tapas Vani**, built on top of the `indic-reachy-sla-lab` codebase. It pairs the Gradio frontend (`app.py`) and routing/voice-bridge modules (`src/nirupan_router.py`, `src/reachy_live_turn.py`, `src/reachy_voice_bridge.py`) with `data/nirupan_cards.json`, runtime YAML configs (`config/models.yaml`, `config/slos.yaml`, `config/voices.yaml`), and offline Sarvam 105B transcription/card-preparation scripts.
 
+Live Link on Render: https://indic-reachy-sla-lab.onrender.com/
+Demo Link on Youtube: https://youtu.be/rqxlt9xFBH0
+
 ## Sarvam AI Products Used
 
 * **Sarvam 105B (`sarvam-105b`):** Used for grounded Q&A across allowlisted Bhagavad Gita (17.14–16) Nirupan slice prompts and offline card preparation/cleanup.
