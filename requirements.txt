@@ -1,6 +1,8 @@
 # Core SDK & YAML config
 sarvamai>=0.1.52
 PyYAML>=6.0
+requests>=2.31.0
+Pillow>=10.0.0
 
 # Interactive UI shell
 gradio>=6.34.0
