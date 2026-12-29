@@ -78,6 +78,7 @@ python app.py
 2. Set build command: `pip install -r requirements.txt`
 3. Set start command to bind to Render's dynamic `$PORT` (for example, `python app.py --server-name 0.0.0.0 --server-port $PORT` if supported by `app.py`).
 4. Add `SARVAM_API_KEY` in the Render **Environment** tab and deploy.
+5. Render Live Link https://indic-reachy-sla-lab.onrender.com/
 
 ## Acknowledgements
 
