@@ -2,6 +2,14 @@
 
 Gradio web application and Nirupan card pipeline for **Tapas Vani**, built on top of the `indic-reachy-sla-lab` codebase. It pairs the Gradio frontend (`app.py`) and routing/voice-bridge modules (`src/nirupan_router.py`, `src/reachy_live_turn.py`, `src/reachy_voice_bridge.py`) with `data/nirupan_cards.json`, runtime YAML configs (`config/models.yaml`, `config/slos.yaml`, `config/voices.yaml`), and offline Sarvam 105B transcription/card-preparation scripts.
 
+## Sarvam AI Products Used
+
+* **Sarvam 105B (`sarvam-105b`):** Used for grounded Q&A across allowlisted Bhagavad Gita (17.14–16) Nirupan slice prompts and offline card preparation/cleanup.
+* **Sarvam Bulbul v3 (`bulbul:v3`):** Text-to-Speech (TTS) synthesis for natural bilingual audio playback (`24000 Hz`, max `400` chars/chunk):
+  * Marathi (`mr`) speaker: `priya`
+  * English (`en`) speaker: `ishita`
+* **Sarvam Python SDK (`sarvamai>=0.1.52`):** Used for API integration alongside `SARVAM_API_KEY`.
+
 ## Prerequisites & Environment Setup
 
 Before running the app or offline scripts, set your `SARVAM_API_KEY` environment variable (do **not** commit real API keys to Git):
